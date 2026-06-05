@@ -5,7 +5,7 @@ const Yaml = @import("yaml").Yaml;
 
 const mem = std.mem;
 
-var gpa_alloc = std.heap.GeneralPurposeAllocator(.{}){};
+var gpa_alloc = std.heap.DebugAllocator(.{}).init;
 const gpa = gpa_alloc.allocator();
 
 const usage =
