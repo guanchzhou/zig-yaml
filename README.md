@@ -2,6 +2,22 @@
 
 YAML parser for Zig
 
+> **This is a fork of [kubkon/zig-yaml](https://github.com/kubkon/zig-yaml).**
+>
+> It exists to carry two patches not yet upstream:
+>
+> 1. **Flow map support** — upstream's parser has no handler for `{`, so
+>    `a: {b: c}` fails to parse and `preferences: {}` followed by another key fails
+>    with `expected end of document`. This breaks kubectl-generated kubeconfig files.
+>    Upstream PR: https://github.com/kubkon/zig-yaml/pull/108
+> 2. **Zig 0.16 build compatibility** — upstream `build.zig` imports `test/spec.zig`
+>    at the top level, which is evaluated by any downstream project that depends on
+>    zig-yaml and fails on 0.16. This fork drops that wiring (spec tests disabled),
+>    so it is a fork-only workaround, not an upstream-bound patch.
+>
+> Use upstream unless you need either of the above. This fork tracks upstream `main`
+> and will be retired once PR #108 lands.
+
 ## What is it?
 
 This lib is meant to serve as a basic (or maybe not?) YAML parser for Zig. It will strive to be YAML 1.2 compatible
