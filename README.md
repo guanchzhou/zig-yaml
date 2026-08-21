@@ -15,8 +15,20 @@ YAML parser for Zig
 >    zig-yaml and fails on 0.16. This fork drops that wiring (spec tests disabled),
 >    so it is a fork-only workaround, not an upstream-bound patch.
 >
-> Use upstream unless you need either of the above. This fork tracks upstream `main`
-> and will be retired once PR #108 lands.
+> Use upstream unless you need either of the above. This fork tracks upstream `main`.
+>
+> **Status as of 2026-08-21: no longer load-bearing.** `zig-klient` was the only
+> consumer and has migrated to [sakakibara/yaml-zig](https://github.com/sakakibara/yaml-zig),
+> which is 0.16-native and actively maintained — upstream here has had no commits
+> since 2026-01-13, with 16 open PRs and 35 open issues. Patch 2 above is the
+> reason the fork existed at all: a top-level `@import` in a dependency's
+> `build.zig` is compiled during *downstream* dependency resolution, so upstream's
+> Zig 0.16 break propagates into every consumer even when spec tests are never
+> enabled.
+>
+> This fork is kept as a fallback and because it hosts the `feat/flow-map-support`
+> branch backing PR #108 — **do not delete that branch while the PR is open.**
+> Retirement is no longer gated on #108 landing.
 
 ## What is it?
 
